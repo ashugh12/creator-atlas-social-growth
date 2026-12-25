@@ -65,5 +65,13 @@ const strokes={
  planner:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7"/>',
  saved:'<path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4-6 4z"/>'
 };
-document.querySelectorAll('[data-route]').forEach(a=>{a.querySelector('.navicon').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+strokes[a.dataset.route]+'</svg>'});
+document.querySelectorAll('[data-route]').forEach(a=>{
+ const full=a.textContent.trim().replace(/^[◫◎◇▤☆]\s*/, '');
+ a.setAttribute('aria-label',full);
+ const short={overview:'Overview',platforms:'Guides',collaborations:'Brands',planner:'Planner',saved:'Saved'}[a.dataset.route];
+ const label=document.createElement('span');label.className='navfull';label.textContent=full;
+ const compact=document.createElement('span');compact.className='navshort';compact.textContent=short;
+ a.replaceChildren(a.querySelector('.navicon'),label,compact);
+ a.querySelector('.navicon').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+strokes[a.dataset.route]+'</svg>'});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
 window.addEventListener('hashchange',render);render();

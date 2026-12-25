@@ -33,3 +33,9 @@ Saved guides, checklist progress and planner settings are stored in the visitor�
 ## Contribute
 
 Open a pull request with practical, accurate guidance. Verify platform-specific policies against official documentation before updating advice. Avoid promises of guaranteed growth.
+
+## Design guidance
+
+The interface follows the web build track of [Apple Design Skill](https://github.com/dickwu/apple-design-skill), an independent project. The design uses system typography, a desktop sidebar, compact bottom navigation and system light and dark appearances. Navigation uses translucent materials while content cards remain opaque.
+
+Relevant references include `layout.md › Adaptability`, `typography.md › Using system fonts`, `materials.md › Liquid Glass` and `accessibility.md › Vision`. The indigo accent and growth illustration are Creator Atlas design choices. The skill’s contrast checker passed the main text and primary action color pairs in both appearances.
